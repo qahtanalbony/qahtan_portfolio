@@ -94,21 +94,70 @@ const skills = [
 const WHATSAPP_NUMBER = "966548712782";
 const EMAIL = "qahtanalbony1@gmail.com";
 
-const projects = [
+type Project = {
+  tag: string;
+  title: string;
+  desc: string;
+  full: string;
+  tech: string[];
+  client: string;
+  year: string;
+};
+
+const projects: Project[] = [
   {
     tag: "واجهات أمامية",
     title: "لوحة تحكم تحليلية",
     desc: "لوحة تحكم تفاعلية لعرض البيانات والمؤشرات الحيّة مع رسوم بيانية لحظية وتصميم متجاوب بالكامل.",
+    full: "لوحة تحكم متكاملة طوّرتها لشركة تقنية في الرياض، تعرض المؤشرات الحيّة للمبيعات والمستخدمين عبر رسوم بيانية لحظية. تتضمن تصفية متقدمة، تصدير تقارير بصيغة PDF، ونظام تنبيهات فوري عند تجاوز عتبات معيّنة. صُممت لتعمل بسلاسة على الجوال والكمبيوتر.",
+    tech: ["React", "TypeScript", "Chart.js", "Tailwind"],
+    client: "شركة البيان التقنية",
+    year: "٢٠٢٥",
   },
   {
     tag: "تطبيق ويب",
     title: "متجر إلكتروني",
     desc: "منصة تجارة إلكترونية متكاملة مع سلة شراء وبوابة دفع آمنة وإدارة مخزون وسهل الاستخدام.",
+    full: "متجر إلكتروني متكامل لعلامة تجارية محلية، يضم كتالوج منتجات ديناميكي، سلة شراء ذكية، بوابة دفع آمنة عبر مدورا، ولوحة تحكم لإدارة المخزون والطلبات. تم تحسين سرعة التحميل بنسبة ٦٠٪ وتجربة شراء سلسة من البداية حتى إتمام الطلب.",
+    tech: ["React", "Supabase", "Stripe", "Vite"],
+    client: "متجر روافد",
+    year: "٢٠٢٥",
   },
   {
     tag: "هوية رقمية",
     title: "موقع شركة ناشئة",
     desc: "موقع تعريفي عصري لشركة ناشئة مع صفحة هبوط جذابة وحركات تفاعلية ونموذج تواصل مباشر.",
+    full: "موقع تعريفي أنيق لشركة ناشئة في مجال الخدمات الاستشارية، يتضمن صفحة هبوط بحركات تفاعلية سلسة، قسم خدمات، آراء عملاء، ونموذج تواصل متصل بقاعدة بيانات. صُمم بهوية بصرية واضحة وخطوط عربية عصرية.",
+    tech: ["React", "CSS3", "Supabase", "Framer Motion"],
+    client: "مكمدون للاستشارات",
+    year: "٢٠٢٤",
+  },
+  {
+    tag: "تطبيق ويب",
+    title: "منصة حجوزات مواعيد",
+    desc: "نظام حجوزات إلكتروني لإدارة المواعيد مع تقويم تفاعلي وتنبيهات تلقائية للعملاء.",
+    full: "منصة حجوزات طوّرتها لعيادة طبية، تتيح للمرضى حجز مواعيدهم إلكترونياً عبر تقويم تفاعلي، مع تنبيهات تلقائية عبر الرسائل النصية والبريد الإلكتروني. تتضمن لوحة تحكم للطاقم الطبي لإدارة المواعيد وسجل المرضى.",
+    tech: ["React", "TypeScript", "Supabase", "FullCalendar"],
+    client: "عيادة الشفاء",
+    year: "٢٠٢٥",
+  },
+  {
+    tag: "واجهات أمامية",
+    title: "صفحة هبوط لمنتج تقني",
+    desc: "صفحة هبوط احترافية لإطلاق منتج تقني مع حركات تمرير وتصميم محول عالي التأثير.",
+    full: "صفحة هبوط عالية التأثير لإطلاق تطبيق ذكي، صُممت بأسلوب تسويقي يجمع بين الحركات التفاعلية والتصميم الأنيق. تتضمن قسم مزايا، مقارنة الباقات، أسئلة شائعة، ودعوة قوية للتسجيل. حققت معدل تحويل ٢٢٪ بعد الإطلاق.",
+    tech: ["React", "CSS3", "Vite", "AOS"],
+    client: "تطبيق يسر",
+    year: "٢٠٢٤",
+  },
+  {
+    tag: "هوية رقمية",
+    title: "موقع مدونة تقنية",
+    desc: "مدونة تقنية بنظام إدارة محتوى مبسّط وتصنيفات ذكية وتجربة قراءة مريحة.",
+    full: "مدونة تقنية أنيقة بنظام إدارة محتوى مبسّط يتيح نشر المقالات بسهولة، مع تصنيفات ذكية، بحث متقدم، وتجربة قراءة مريحة على جميع الأجهزة. تشمل وضعاً داكناً للقراءة الليلية ومشاركة على وسائل التواصل.",
+    tech: ["React", "Supabase", "CSS3", "TypeScript"],
+    client: "مدونة رمز",
+    year: "٢٠٢٥",
   },
 ];
 
@@ -212,7 +261,7 @@ function Hero() {
           </div>
           <div className="hero-stats">
             <div className="hero-stat">
-              <div className="num">+٥</div>
+              <div className="num">٢</div>
               <div className="lbl">سنوات خبرة</div>
             </div>
             <div className="hero-stat">
@@ -296,48 +345,114 @@ function Skills() {
 }
 
 function ProjectCard({
-  tag,
-  title,
-  desc,
+  project,
+  onOpen,
 }: {
-  tag: string;
-  title: string;
-  desc: string;
+  project: Project;
+  onOpen: (p: Project) => void;
 }) {
   const ref = useReveal<HTMLDivElement>();
   return (
     <article className="project-card" ref={ref}>
-      <div className="project-cover" />
+      <div className="project-cover">
+        <span className="project-cover-num">0{projects.indexOf(project) + 1}</span>
+      </div>
       <div className="project-body">
-        <span className="project-tag">{tag}</span>
-        <h3 className="project-title">{title}</h3>
-        <p className="project-desc">{desc}</p>
-        <a href="#contact" className="project-link">
+        <span className="project-tag">{project.tag}</span>
+        <h3 className="project-title">{project.title}</h3>
+        <p className="project-desc">{project.desc}</p>
+        <button className="project-link" onClick={() => onOpen(project)}>
           عرض التفاصيل
           <Icon.ArrowLeft />
-        </a>
+        </button>
       </div>
     </article>
   );
 }
 
+function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!project) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose]);
+
+  if (!project) return null;
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose} aria-label="إغلاق">
+          ×
+        </button>
+        <div className="modal-cover">
+          <span className="modal-cover-num">
+            0{projects.indexOf(project) + 1}
+          </span>
+        </div>
+        <div className="modal-body">
+          <span className="project-tag">{project.tag}</span>
+          <h3 className="modal-title">{project.title}</h3>
+          <p className="modal-full">{project.full}</p>
+          <div className="modal-meta">
+            <div className="modal-meta-item">
+              <span className="modal-meta-label">العميل</span>
+              <span className="modal-meta-value">{project.client}</span>
+            </div>
+            <div className="modal-meta-item">
+              <span className="modal-meta-label">السنة</span>
+              <span className="modal-meta-value">{project.year}</span>
+            </div>
+          </div>
+          <div className="modal-tech">
+            {project.tech.map((t) => (
+              <span key={t} className="modal-tech-chip">{t}</span>
+            ))}
+          </div>
+          <a href="#contact" className="btn-primary modal-cta" onClick={onClose}>
+            تواصل معي حول هذا المشروع
+            <Icon.ArrowLeft />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Projects() {
+  const [selected, setSelected] = useState<Project | null>(null);
+
   return (
     <section className="section" id="projects">
       <div className="container">
         <div className="section-head reveal in-view">
           <span className="eyebrow">أعمالي</span>
-          <h2 className="section-title">مشاريع مختارة</h2>
+          <h2 className="section-title">معرض الأعمال</h2>
           <p className="section-sub">
-            نماذج من المشاريع التي أنجزتها تعكس أسلوبي في التصميم والتطوير.
+            مجموعة من المشاريع الوهمية التي صممتها لتعكس أسلوبي في التصميم والتطوير.
+            انقر على أي مشروع لاستعراض تفاصيله.
           </p>
         </div>
         <div className="projects-grid">
           {projects.map((p) => (
-            <ProjectCard key={p.title} {...p} />
+            <ProjectCard key={p.title} project={p} onOpen={setSelected} />
           ))}
         </div>
       </div>
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
