@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "./lib/supabase";
+import { StoreProject } from "./projects/StoreProject";
+import { DashboardProject } from "./projects/DashboardProject";
+import { LandingProject } from "./projects/LandingProject";
+import { TasksProject } from "./projects/TasksProject";
+import { ClinicProject } from "./projects/ClinicProject";
+import { CalculatorProject } from "./projects/CalculatorProject";
 
 /* ---------------- Icons (inline SVG) ---------------- */
 const Icon = {
@@ -95,69 +101,48 @@ const WHATSAPP_NUMBER = "966548712782";
 const EMAIL = "qahtanalbony1@gmail.com";
 
 type Project = {
+  slug: string;
   tag: string;
   title: string;
   desc: string;
-  full: string;
-  tech: string[];
-  client: string;
-  year: string;
 };
 
 const projects: Project[] = [
   {
-    tag: "واجهات أمامية",
-    title: "لوحة تحكم تحليلية",
-    desc: "لوحة تحكم تفاعلية لعرض البيانات والمؤشرات الحيّة مع رسوم بيانية لحظية وتصميم متجاوب بالكامل.",
-    full: "لوحة تحكم متكاملة طوّرتها لشركة تقنية في الرياض، تعرض المؤشرات الحيّة للمبيعات والمستخدمين عبر رسوم بيانية لحظية. تتضمن تصفية متقدمة، تصدير تقارير بصيغة PDF، ونظام تنبيهات فوري عند تجاوز عتبات معيّنة. صُممت لتعمل بسلاسة على الجوال والكمبيوتر.",
-    tech: ["React", "TypeScript", "Chart.js", "Tailwind"],
-    client: "شركة البيان التقنية",
-    year: "٢٠٢٦",
-  },
-  {
+    slug: "store",
     tag: "تطبيق ويب",
-    title: "متجر إلكتروني",
-    desc: "منصة تجارة إلكترونية متكاملة مع سلة شراء وبوابة دفع آمنة وإدارة مخزون وسهل الاستخدام.",
-    full: "متجر إلكتروني متكامل لعلامة تجارية محلية، يضم كتالوج منتجات ديناميكي، سلة شراء ذكية، بوابة دفع آمنة عبر مدورا، ولوحة تحكم لإدارة المخزون والطلبات. تم تحسين سرعة التحميل بنسبة ٦٠٪ وتجربة شراء سلسة من البداية حتى إتمام الطلب.",
-    tech: ["React", "Supabase", "Stripe", "Vite"],
-    client: "متجر روافد",
-    year: "٢٠٢٦",
+    title: "متجر إلكتروني تفاعلي",
+    desc: "عرض منتجات مع فلاتر وتصنيفات، سلة شراء تضيف وتحذف وتحسب المجموع، وإتمام طلب تجريبي.",
   },
   {
-    tag: "هوية رقمية",
-    title: "موقع شركة ناشئة",
-    desc: "موقع تعريفي عصري لشركة ناشئة مع صفحة هبوط جذابة وحركات تفاعلية ونموذج تواصل مباشر.",
-    full: "موقع تعريفي أنيق لشركة ناشئة في مجال الخدمات الاستشارية، يتضمن صفحة هبوط بحركات تفاعلية سلسة، قسم خدمات، آراء عملاء، ونموذج تواصل متصل بقاعدة بيانات. صُمم بهوية بصرية واضحة وخطوط عربية عصرية.",
-    tech: ["React", "CSS3", "Supabase", "Framer Motion"],
-    client: "مكمدون للاستشارات",
-    year: "٢٠٢٦",
+    slug: "dashboard",
+    tag: "لوحة تحكم",
+    title: "لوحة متابعة مبيعات ومهام",
+    desc: "بطاقات مؤشرات، مخطط أداء، وجدول بيانات قابل للبحث والتصفية حسب الحالة.",
   },
   {
-    tag: "تطبيق ويب",
-    title: "منصة حجوزات مواعيد",
-    desc: "نظام حجوزات إلكتروني لإدارة المواعيد مع تقويم تفاعلي وتنبيهات تلقائية للعملاء.",
-    full: "منصة حجوزات طوّرتها لعيادة طبية، تتيح للمرضى حجز مواعيدهم إلكترونياً عبر تقويم تفاعلي، مع تنبيهات تلقائية عبر الرسائل النصية والبريد الإلكتروني. تتضمن لوحة تحكم للطاقم الطبي لإدارة المواعيد وسجل المرضى.",
-    tech: ["React", "TypeScript", "Supabase", "FullCalendar"],
-    client: "عيادة الشفاء",
-    year: "٢٠٢٦",
+    slug: "landing",
+    tag: "صفحة هبوط",
+    title: "صفحة هبوط لخدمة تجارية",
+    desc: "أقسام تعريفية، مزايا، باقات وخطط، ونموذج تواصل تفاعلي يعمل بشكل كامل.",
   },
   {
-    tag: "واجهات أمامية",
-    title: "صفحة هبوط لمنتج تقني",
-    desc: "صفحة هبوط احترافية لإطلاق منتج تقني مع حركات تمرير وتصميم محول عالي التأثير.",
-    full: "صفحة هبوط عالية التأثير لإطلاق تطبيق ذكي، صُممت بأسلوب تسويقي يجمع بين الحركات التفاعلية والتصميم الأنيق. تتضمن قسم مزايا، مقارنة الباقات، أسئلة شائعة، ودعوة قوية للتسجيل. حققت معدل تحويل ٢٢٪ بعد الإطلاق.",
-    tech: ["React", "CSS3", "Vite", "AOS"],
-    client: "تطبيق يسر",
-    year: "٢٠٢٦",
+    slug: "tasks",
+    tag: "إدارة مهام",
+    title: "تطبيق إدارة مهام (Kanban)",
+    desc: "إضافة مهام مع تحديد الأولوية والحالة، تصفية وبحث وحذف، ولوحة كانبان تفاعلية.",
   },
   {
-    tag: "هوية رقمية",
-    title: "موقع مدونة تقنية",
-    desc: "مدونة تقنية بنظام إدارة محتوى مبسّط وتصنيفات ذكية وتجربة قراءة مريحة.",
-    full: "مدونة تقنية أنيقة بنظام إدارة محتوى مبسّط يتيح نشر المقالات بسهولة، مع تصنيفات ذكية، بحث متقدم، وتجربة قراءة مريحة على جميع الأجهزة. تشمل وضعاً داكناً للقراءة الليلية ومشاركة على وسائل التواصل.",
-    tech: ["React", "Supabase", "CSS3", "TypeScript"],
-    client: "مدونة رمز",
-    year: "٢٠٢٦",
+    slug: "clinic",
+    tag: "موقع خدمات",
+    title: "مركز طبي مع حجز مواعيد",
+    desc: "عرض الخدمات والأقسام وفريق العمل، مع نموذج حجز موعد تفاعلي وتأكيد فوري.",
+  },
+  {
+    slug: "calculator",
+    tag: "حاسبة تفاعلية",
+    title: "حاسبة تكاليف وعروض أسعار",
+    desc: "اختيار الخدمة والمزايا والكمية والمدة لحساب التكلفة التقديرية فوراً مع ملخص واضح.",
   },
 ];
 
@@ -182,6 +167,39 @@ function useReveal<T extends HTMLElement>() {
     return () => io.disconnect();
   }, []);
   return ref;
+}
+
+/* ---------------- Simple hash router ---------------- */
+function useHashRoute() {
+  const [route, setRoute] = useState(window.location.hash);
+  useEffect(() => {
+    const onChange = () => {
+      setRoute(window.location.hash);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return route;
+}
+
+function renderProject(slug: string) {
+  switch (slug) {
+    case "store":
+      return <StoreProject />;
+    case "dashboard":
+      return <DashboardProject />;
+    case "landing":
+      return <LandingProject />;
+    case "tasks":
+      return <TasksProject />;
+    case "clinic":
+      return <ClinicProject />;
+    case "calculator":
+      return <CalculatorProject />;
+    default:
+      return null;
+  }
 }
 
 /* ---------------- Components ---------------- */
@@ -344,97 +362,29 @@ function Skills() {
   );
 }
 
-function ProjectCard({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: (p: Project) => void;
-}) {
+function ProjectCard({ project }: { project: Project }) {
   const ref = useReveal<HTMLDivElement>();
   return (
     <article className="project-card" ref={ref}>
       <div className="project-cover">
-        <span className="project-cover-num">0{projects.indexOf(project) + 1}</span>
+        <span className="project-cover-num">
+          0{projects.findIndex((p) => p.slug === project.slug) + 1}
+        </span>
       </div>
       <div className="project-body">
         <span className="project-tag">{project.tag}</span>
         <h3 className="project-title">{project.title}</h3>
         <p className="project-desc">{project.desc}</p>
-        <button className="project-link" onClick={() => onOpen(project)}>
+        <a href={`#project/${project.slug}`} className="project-link">
           عرض التفاصيل
           <Icon.ArrowLeft />
-        </button>
+        </a>
       </div>
     </article>
   );
 }
 
-function ProjectModal({
-  project,
-  onClose,
-}: {
-  project: Project | null;
-  onClose: () => void;
-}) {
-  useEffect(() => {
-    if (!project) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [project, onClose]);
-
-  if (!project) return null;
-
-  return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="إغلاق">
-          ×
-        </button>
-        <div className="modal-cover">
-          <span className="modal-cover-num">
-            0{projects.indexOf(project) + 1}
-          </span>
-        </div>
-        <div className="modal-body">
-          <span className="project-tag">{project.tag}</span>
-          <h3 className="modal-title">{project.title}</h3>
-          <p className="modal-full">{project.full}</p>
-          <div className="modal-meta">
-            <div className="modal-meta-item">
-              <span className="modal-meta-label">العميل</span>
-              <span className="modal-meta-value">{project.client}</span>
-            </div>
-            <div className="modal-meta-item">
-              <span className="modal-meta-label">السنة</span>
-              <span className="modal-meta-value">{project.year}</span>
-            </div>
-          </div>
-          <div className="modal-tech">
-            {project.tech.map((t) => (
-              <span key={t} className="modal-tech-chip">{t}</span>
-            ))}
-          </div>
-          <a href="#contact" className="btn-primary modal-cta" onClick={onClose}>
-            تواصل معي حول هذا المشروع
-            <Icon.ArrowLeft />
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Projects() {
-  const [selected, setSelected] = useState<Project | null>(null);
-
   return (
     <section className="section" id="projects">
       <div className="container">
@@ -442,17 +392,16 @@ function Projects() {
           <span className="eyebrow">أعمالي</span>
           <h2 className="section-title">معرض الأعمال</h2>
           <p className="section-sub">
-            مجموعة من المشاريع الوهمية التي صممتها لتعكس أسلوبي في التصميم والتطوير.
-            انقر على أي مشروع لاستعراض تفاصيله.
+            مجموعة من المشاريع والواجهات العملية التي بنيتها لتعكس أسلوبي في
+            تطوير الويب. انقر على أي مشروع لتجربته مباشرة داخل الموقع.
           </p>
         </div>
         <div className="projects-grid">
           {projects.map((p) => (
-            <ProjectCard key={p.title} project={p} onOpen={setSelected} />
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       </div>
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
@@ -622,6 +571,11 @@ function Footer() {
 }
 
 export default function App() {
+  const route = useHashRoute();
+  const projectSlug = route.startsWith("#project/")
+    ? route.replace("#project/", "")
+    : null;
+
   return (
     <>
       <div className="bg-fx" aria-hidden="true">
@@ -632,10 +586,16 @@ export default function App() {
       </div>
       <Navbar />
       <main>
-        <Hero />
-        <Skills />
-        <Projects />
-        <Contact />
+        {projectSlug ? (
+          renderProject(projectSlug)
+        ) : (
+          <>
+            <Hero />
+            <Skills />
+            <Projects />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
     </>
