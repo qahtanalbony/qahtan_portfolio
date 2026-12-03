@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "./lib/supabase";
+import { I18nProvider, LangToggle, useI18n } from "./i18n";
 import { StoreProject } from "./projects/StoreProject";
 import { DashboardProject } from "./projects/DashboardProject";
 import { LandingProject } from "./projects/LandingProject";
@@ -71,80 +72,16 @@ const Icon = {
 
 /* ---------------- Data ---------------- */
 const skills = [
-  {
-    icon: Icon.Code,
-    name: "HTML",
-    desc: "هيكلة صفحات الويب بدلالات واضحة وتوافق مع معايير الوصول.",
-    pct: 95,
-  },
-  {
-    icon: Icon.Palette,
-    name: "CSS",
-    desc: "تصميم واجهات متجاوبة وحديثة مع الحركات والانتقالات السلسة.",
-    pct: 92,
-  },
-  {
-    icon: Icon.Server,
-    name: "JavaScript",
-    desc: "إضافة التفاعلية والمنطق البرمجي وبناء تطبيقات ويب ديناميكية.",
-    pct: 88,
-  },
-  {
-    icon: Icon.Wrench,
-    name: "الدعم الفني",
-    desc: "تشخيص الأعطال وحل المشكلات التقنية ومرافقة المستخدمين.",
-    pct: 90,
-  },
+  { icon: Icon.Code, name: "HTML", key: "skills.html", pct: 95 },
+  { icon: Icon.Palette, name: "CSS", key: "skills.css", pct: 92 },
+  { icon: Icon.Server, name: "JavaScript", key: "skills.js", pct: 88 },
+  { icon: Icon.Wrench, name: "الدعم الفني", key: "skills.support", pct: 90 },
 ];
 
 const WHATSAPP_NUMBER = "966548712782";
 const EMAIL = "qahtanalbony1@gmail.com";
 
-type Project = {
-  slug: string;
-  tag: string;
-  title: string;
-  desc: string;
-};
-
-const projects: Project[] = [
-  {
-    slug: "store",
-    tag: "تطبيق ويب",
-    title: "متجر إلكتروني تفاعلي",
-    desc: "عرض منتجات مع فلاتر وتصنيفات، سلة شراء تضيف وتحذف وتحسب المجموع، وإتمام طلب تجريبي.",
-  },
-  {
-    slug: "dashboard",
-    tag: "لوحة تحكم",
-    title: "لوحة متابعة مبيعات ومهام",
-    desc: "بطاقات مؤشرات، مخطط أداء، وجدول بيانات قابل للبحث والتصفية حسب الحالة.",
-  },
-  {
-    slug: "landing",
-    tag: "صفحة هبوط",
-    title: "صفحة هبوط لخدمة تجارية",
-    desc: "أقسام تعريفية، مزايا، باقات وخطط، ونموذج تواصل تفاعلي يعمل بشكل كامل.",
-  },
-  {
-    slug: "tasks",
-    tag: "إدارة مهام",
-    title: "تطبيق إدارة مهام (Kanban)",
-    desc: "إضافة مهام مع تحديد الأولوية والحالة، تصفية وبحث وحذف، ولوحة كانبان تفاعلية.",
-  },
-  {
-    slug: "clinic",
-    tag: "موقع خدمات",
-    title: "مركز طبي مع حجز مواعيد",
-    desc: "عرض الخدمات والأقسام وفريق العمل، مع نموذج حجز موعد تفاعلي وتأكيد فوري.",
-  },
-  {
-    slug: "calculator",
-    tag: "حاسبة تفاعلية",
-    title: "حاسبة تكاليف وعروض أسعار",
-    desc: "اختيار الخدمة والمزايا والكمية والمدة لحساب التكلفة التقديرية فوراً مع ملخص واضح.",
-  },
-];
+const projectSlugs = ["store", "dashboard", "landing", "tasks", "clinic", "calculator"];
 
 /* ---------------- Reveal-on-scroll hook ---------------- */
 function useReveal<T extends HTMLElement>() {
@@ -204,6 +141,7 @@ function renderProject(slug: string) {
 
 /* ---------------- Components ---------------- */
 function Navbar() {
+  const { tr } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -215,10 +153,10 @@ function Navbar() {
   }, []);
 
   const links = [
-    { href: "#home", label: "الرئيسية" },
-    { href: "#skills", label: "المهارات" },
-    { href: "#projects", label: "المشاريع" },
-    { href: "#contact", label: "تواصل" },
+    { href: "#home", key: "nav.home" },
+    { href: "#skills", key: "nav.skills" },
+    { href: "#projects", key: "nav.projects" },
+    { href: "#contact", key: "nav.contact" },
   ];
 
   return (
@@ -231,64 +169,70 @@ function Navbar() {
         <div className={`nav-links ${open ? "open" : ""}`}>
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
+              {tr(l.key)}
             </a>
           ))}
+          <div className="lang-toggle-wrap-mobile">
+            <LangToggle />
+          </div>
         </div>
         <a href="#contact" className="nav-cta" onClick={() => setOpen(false)}>
-          تواصل معي
+          {tr("nav.cta")}
         </a>
-        <button
-          className="nav-toggle"
-          aria-label="القائمة"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon.Menu />
-        </button>
+        <div className="nav-end">
+          <div className="lang-toggle-wrap">
+            <LangToggle />
+          </div>
+          <button
+            className="nav-toggle"
+            aria-label="Menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Icon.Menu />
+          </button>
+        </div>
       </div>
     </nav>
   );
 }
 
 function Hero() {
+  const { tr } = useI18n();
   return (
     <header className="hero" id="home">
       <div className="container hero-grid">
         <div className="hero-text">
           <span className="hero-tag">
             <span className="dot" />
-            متاح لمشاريع جديدة
+            {tr("hero.tag")}
           </span>
           <h1>
-            مطوّر واجهات ويب
+            {tr("hero.title1")}
             <br />
-            <span className="grad">أصنع تجارب رقمية سلسة</span>
+            <span className="grad">{tr("hero.title2")}</span>
           </h1>
-          <p className="hero-desc">
-            مرحباً، أنا قحطان — مطوّر واجهات أمامية متخصص في بناء مواقع وتطبيقات
-            ويب سريعة وأنيقة وسهلة الاستخدام، مع اهتمام بالتفاصيل وتجربة المستخدم.
-          </p>
+          <p className="hero-desc">{tr("hero.desc")}</p>
           <div className="hero-actions">
             <a href="#contact" className="btn-primary">
-              تواصل معي
+              {tr("hero.cta")}
               <Icon.ArrowLeft />
             </a>
             <a href="#projects" className="btn-ghost">
-              استعرض أعمالي
+              {tr("hero.works")}
             </a>
           </div>
           <div className="hero-stats">
             <div className="hero-stat">
-              <div className="num">٢</div>
-              <div className="lbl">سنوات خبرة</div>
+              <div className="num">{tr("hero.stat1v")}</div>
+              <div className="lbl">{tr("hero.stat1")}</div>
             </div>
             <div className="hero-stat">
-              <div className="num">+٤٠</div>
-              <div className="lbl">مشروع منجز</div>
+              <div className="num">{tr("hero.stat2v")}</div>
+              <div className="lbl">{tr("hero.stat2")}</div>
             </div>
             <div className="hero-stat">
-              <div className="num">١٠٠٪</div>
-              <div className="lbl">رضا العملاء</div>
+              <div className="num">{tr("hero.stat3v")}</div>
+              <div className="lbl">{tr("hero.stat3")}</div>
             </div>
           </div>
         </div>
@@ -312,14 +256,15 @@ function Hero() {
 function SkillCard({
   icon: SkillIcon,
   name,
-  desc,
+  descKey,
   pct,
 }: {
   icon: () => JSX.Element;
   name: string;
-  desc: string;
+  descKey: string;
   pct: number;
 }) {
+  const { tr } = useI18n();
   const ref = useReveal<HTMLDivElement>();
   return (
     <div
@@ -331,7 +276,7 @@ function SkillCard({
         <SkillIcon />
       </div>
       <h3 className="skill-name">{name}</h3>
-      <p className="skill-desc">{desc}</p>
+      <p className="skill-desc">{tr(descKey)}</p>
       <div className="skill-bar">
         <div className="fill" />
       </div>
@@ -341,20 +286,18 @@ function SkillCard({
 }
 
 function Skills() {
+  const { tr } = useI18n();
   return (
     <section className="section" id="skills">
       <div className="container">
         <div className="section-head reveal in-view">
-          <span className="eyebrow">مهاراتي</span>
-          <h2 className="section-title">ما الذي أتقنه</h2>
-          <p className="section-sub">
-            مجموعة من المهارات التقنية التي أمتلكها لتقديم حلول ويب متكاملة
-            وعصرية.
-          </p>
+          <span className="eyebrow">{tr("skills.eyebrow")}</span>
+          <h2 className="section-title">{tr("skills.title")}</h2>
+          <p className="section-sub">{tr("skills.sub")}</p>
         </div>
         <div className="skills-grid">
           {skills.map((s) => (
-            <SkillCard key={s.name} {...s} />
+            <SkillCard key={s.name} icon={s.icon} name={s.name} descKey={s.key} pct={s.pct} />
           ))}
         </div>
       </div>
@@ -362,21 +305,22 @@ function Skills() {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ slug }: { slug: string }) {
+  const { tr } = useI18n();
   const ref = useReveal<HTMLDivElement>();
   return (
     <article className="project-card" ref={ref}>
       <div className="project-cover">
         <span className="project-cover-num">
-          0{projects.findIndex((p) => p.slug === project.slug) + 1}
+          0{projectSlugs.indexOf(slug) + 1}
         </span>
       </div>
       <div className="project-body">
-        <span className="project-tag">{project.tag}</span>
-        <h3 className="project-title">{project.title}</h3>
-        <p className="project-desc">{project.desc}</p>
-        <a href={`#project/${project.slug}`} className="project-link">
-          عرض التفاصيل
+        <span className="project-tag">{tr(`p.${slug}.tag`)}</span>
+        <h3 className="project-title">{tr(`p.${slug}.title`)}</h3>
+        <p className="project-desc">{tr(`p.${slug}.desc`)}</p>
+        <a href={`#project/${slug}`} className="project-link">
+          {tr("projects.view")}
           <Icon.ArrowLeft />
         </a>
       </div>
@@ -385,20 +329,18 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 function Projects() {
+  const { tr } = useI18n();
   return (
     <section className="section" id="projects">
       <div className="container">
         <div className="section-head reveal in-view">
-          <span className="eyebrow">أعمالي</span>
-          <h2 className="section-title">معرض الأعمال</h2>
-          <p className="section-sub">
-            مجموعة من المشاريع والواجهات العملية التي بنيتها لتعكس أسلوبي في
-            تطوير الويب. انقر على أي مشروع لتجربته مباشرة داخل الموقع.
-          </p>
+          <span className="eyebrow">{tr("projects.eyebrow")}</span>
+          <h2 className="section-title">{tr("projects.title")}</h2>
+          <p className="section-sub">{tr("projects.sub")}</p>
         </div>
         <div className="projects-grid">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+          {projectSlugs.map((slug) => (
+            <ProjectCard key={slug} slug={slug} />
           ))}
         </div>
       </div>
@@ -409,6 +351,7 @@ function Projects() {
 type Status = { type: "ok" | "err"; msg: string } | null;
 
 function Contact() {
+  const { tr } = useI18n();
   const [status, setStatus] = useState<Status>(null);
   const [loading, setLoading] = useState(false);
 
@@ -422,7 +365,7 @@ function Contact() {
     const message = String(data.get("message") || "").trim();
 
     if (!name || !email || !subject || !message) {
-      setStatus({ type: "err", msg: "يرجى تعبئة جميع الحقول." });
+      setStatus({ type: "err", msg: tr("contact.errFill") });
       return;
     }
 
@@ -433,16 +376,10 @@ function Contact() {
         .from("contact_messages")
         .insert({ name, email, subject, message });
       if (error) throw error;
-      setStatus({
-        type: "ok",
-        msg: "تم إرسال رسالتك بنجاح! سأعود إليك في أقرب وقت.",
-      });
+      setStatus({ type: "ok", msg: tr("contact.ok") });
       form.reset();
     } catch {
-      setStatus({
-        type: "err",
-        msg: "حدث خطأ أثناء الإرسال. حاول مرة أخرى لاحقاً.",
-      });
+      setStatus({ type: "err", msg: tr("contact.err") });
     } finally {
       setLoading(false);
     }
@@ -452,27 +389,22 @@ function Contact() {
     <section className="section" id="contact">
       <div className="container">
         <div className="section-head reveal in-view">
-          <span className="eyebrow">تواصل</span>
-          <h2 className="section-title">لنبدأ العمل معاً</h2>
-          <p className="section-sub">
-            لديك فكرة أو مشروع؟ أرسل لي رسالة وسأرد عليك في أسرع وقت.
-          </p>
+          <span className="eyebrow">{tr("contact.eyebrow")}</span>
+          <h2 className="section-title">{tr("contact.title")}</h2>
+          <p className="section-sub">{tr("contact.sub")}</p>
         </div>
         <div className="contact-grid">
           <div className="contact-info">
-            <h3>معلومات التواصل</h3>
-            <p>
-              يسعدني التواصل معك لمناقشة مشروعك أو الإجابة عن أي استفسار تقني.
-              اختر الطريقة الأنسب لك.
-            </p>
+            <h3>{tr("contact.infoTitle")}</h3>
+            <p>{tr("contact.infoDesc")}</p>
             <div className="contact-list">
               <a className="contact-item" href={`mailto:${EMAIL}`}>
                 <span className="ic">
                   <Icon.Mail />
                 </span>
                 <div className="meta">
-                  <div className="t">البريد الإلكتروني</div>
-                  <div className="v">qahtanalbony1@gmail.com</div>
+                  <div className="t">{tr("contact.email")}</div>
+                  <div className="v" dir="ltr">qahtanalbony1@gmail.com</div>
                 </div>
               </a>
               <a
@@ -485,8 +417,8 @@ function Contact() {
                   <Icon.Phone />
                 </span>
                 <div className="meta">
-                  <div className="t">الهاتف</div>
-                  <div className="v">‎+966548712782</div>
+                  <div className="t">{tr("contact.phone")}</div>
+                  <div className="v" dir="ltr">+966548712782</div>
                 </div>
               </a>
               <div className="contact-item">
@@ -494,8 +426,8 @@ function Contact() {
                   <Icon.Pin />
                 </span>
                 <div className="meta">
-                  <div className="t">الموقع</div>
-                  <div className="v">الرياض، المملكة العربية السعودية</div>
+                  <div className="t">{tr("contact.location")}</div>
+                  <div className="v">{tr("contact.locationVal")}</div>
                 </div>
               </div>
             </div>
@@ -504,17 +436,17 @@ function Contact() {
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="field-row">
               <div className="field">
-                <label htmlFor="name">الاسم الكامل</label>
+                <label htmlFor="name">{tr("contact.name")}</label>
                 <input
                   id="name"
                   name="name"
                   type="text"
-                  placeholder="أدخل اسمك"
+                  placeholder={tr("contact.namePh")}
                   required
                 />
               </div>
               <div className="field">
-                <label htmlFor="email">البريد الإلكتروني</label>
+                <label htmlFor="email">{tr("contact.email")}</label>
                 <input
                   id="email"
                   name="email"
@@ -525,21 +457,21 @@ function Contact() {
               </div>
             </div>
             <div className="field">
-              <label htmlFor="subject">الموضوع</label>
+              <label htmlFor="subject">{tr("contact.subject")}</label>
               <input
                 id="subject"
                 name="subject"
                 type="text"
-                placeholder="موضوع الرسالة"
+                placeholder={tr("contact.subjectPh")}
                 required
               />
             </div>
             <div className="field">
-              <label htmlFor="message">الرسالة</label>
+              <label htmlFor="message">{tr("contact.message")}</label>
               <textarea
                 id="message"
                 name="message"
-                placeholder="اكتب رسالتك هنا..."
+                placeholder={tr("contact.messagePh")}
                 required
               />
             </div>
@@ -547,7 +479,7 @@ function Contact() {
               <div className={`form-status ${status.type}`}>{status.msg}</div>
             )}
             <button type="submit" className="submit-btn" disabled={loading}>
-              {loading ? "جارٍ الإرسال..." : "إرسال الرسالة"}
+              {loading ? tr("contact.sending") : tr("contact.send")}
               {!loading && <Icon.Send />}
             </button>
           </form>
@@ -558,19 +490,20 @@ function Contact() {
 }
 
 function Footer() {
+  const { tr } = useI18n();
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <span>© ٢٠٢٦ قحطان البني — جميع الحقوق محفوظة</span>
+        <span>{tr("footer.rights")}</span>
         <span>
-          صُمم بكل حب باستخدام <a href="#home">React</a>
+          {tr("footer.made")} <a href="#home">React</a>
         </span>
       </div>
     </footer>
   );
 }
 
-export default function App() {
+function Main() {
   const route = useHashRoute();
   const projectSlug = route.startsWith("#project/")
     ? route.replace("#project/", "")
@@ -599,5 +532,13 @@ export default function App() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <I18nProvider>
+      <Main />
+    </I18nProvider>
   );
 }

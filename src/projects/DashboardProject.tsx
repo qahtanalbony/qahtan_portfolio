@@ -1,69 +1,75 @@
 import { useMemo, useState } from "react";
 import { ProjectShell } from "./ProjectShell";
+import { useI18n } from "../i18n";
 
 type Sale = {
   id: number;
-  product: string;
+  productKey: string;
   client: string;
   amount: number;
-  status: "مكتمل" | "قيد التنفيذ" | "ملغي";
+  status: "done" | "progress" | "cancel";
   date: string;
 };
 
 const sales: Sale[] = [
-  { id: 1, product: "سماعات لاسلكية", client: "شركة البيان", amount: 1990, status: "مكتمل", date: "٢٠٢٦/٠٣/١٢" },
-  { id: 2, product: "ساعة ذكية", client: "متجر روافد", amount: 3490, status: "مكتمل", date: "٢٠٢٦/٠٣/١٥" },
-  { id: 3, product: "كاميرا رقمية", client: "أحمد محمد", amount: 899, status: "قيد التنفيذ", date: "٢٠٢٦/٠٣/١٨" },
-  { id: 4, product: "لوحة مفاتيح", client: "مكتب التقنية", amount: 777, status: "مكتمل", date: "٢٠٢٦/٠٣/٢٠" },
-  { id: 5, product: "محفظة جلدية", client: "سارة علي", amount: 316, status: "ملغي", date: "٢٠٢٦/٠٣/٢٢" },
-  { id: 6, product: "مكبر صوت", client: "فيصل خالد", amount: 447, status: "قيد التنفيذ", date: "٢٠٢٦/٠٣/٢٥" },
-  { id: 7, product: "نظارة شمسية", client: "نورة إبراهيم", amount: 356, status: "مكتمل", date: "٢٠٢٦/٠٣/٢٨" },
-  { id: 8, product: "حقيبة ظهر", client: "خالد العتيبي", amount: 516, status: "مكتمل", date: "٢٠٢٦/٠٤/٠١" },
+  { id: 1, productKey: "store.p1", client: "شركة البيان", amount: 1990, status: "done", date: "2026/03/12" },
+  { id: 2, productKey: "store.p2", client: "متجر روافد", amount: 3490, status: "done", date: "2026/03/15" },
+  { id: 3, productKey: "store.p4", client: "أحمد محمد", amount: 899, status: "progress", date: "2026/03/18" },
+  { id: 4, productKey: "store.p6", client: "مكتب التقنية", amount: 777, status: "done", date: "2026/03/20" },
+  { id: 5, productKey: "store.p7", client: "سارة علي", amount: 316, status: "cancel", date: "2026/03/22" },
+  { id: 6, productKey: "store.p8", client: "فيصل خالد", amount: 447, status: "progress", date: "2026/03/25" },
+  { id: 7, productKey: "store.p5", client: "نورة إبراهيم", amount: 356, status: "done", date: "2026/03/28" },
+  { id: 8, productKey: "store.p3", client: "خالد العتيبي", amount: 516, status: "done", date: "2026/04/01" },
 ];
 
-const statuses = ["الكل", "مكتمل", "قيد التنفيذ", "ملغي"];
+const statusFilters = ["all", "done", "progress", "cancel"] as const;
 
 export function DashboardProject() {
+  const { tr, lang } = useI18n();
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("الكل");
+  const [status, setStatus] = useState<(typeof statusFilters)[number]>("all");
+
+  const statusLabel = (s: Sale["status"]) =>
+    s === "done" ? tr("dash.stDone") : s === "progress" ? tr("dash.stProgress") : tr("dash.stCancel");
 
   const filtered = useMemo(
     () =>
-      sales.filter(
-        (s) =>
-          (status === "الكل" || s.status === status) &&
-          (s.product.includes(search.trim()) ||
-            s.client.includes(search.trim()))
-      ),
-    [search, status]
+      sales.filter((s) => {
+        const product = tr(s.productKey);
+        const q = search.trim().toLowerCase();
+        return (
+          (status === "all" || s.status === status) &&
+          (product.toLowerCase().includes(q) || s.client.includes(search.trim()))
+        );
+      }),
+    [search, status, lang]
   );
 
-  const totalRevenue = sales
-    .filter((s) => s.status === "مكتمل")
-    .reduce((s, i) => s + i.amount, 0);
-  const completed = sales.filter((s) => s.status === "مكتمل").length;
-  const pending = sales.filter((s) => s.status === "قيد التنفيذ").length;
-  const cancelled = sales.filter((s) => s.status === "ملغي").length;
+  const totalRevenue = sales.filter((s) => s.status === "done").reduce((s, i) => s + i.amount, 0);
+  const completed = sales.filter((s) => s.status === "done").length;
+  const pending = sales.filter((s) => s.status === "progress").length;
+  const cancelled = sales.filter((s) => s.status === "cancel").length;
   const maxAmount = Math.max(...sales.map((s) => s.amount));
 
   const kpis = [
-    { label: "إجمالي المبيعات", value: `${totalRevenue.toLocaleString()} ر.س`, pct: 100 },
-    { label: "طلبات مكتملة", value: `${completed}`, pct: Math.round((completed / sales.length) * 100) },
-    { label: "قيد التنفيذ", value: `${pending}`, pct: Math.round((pending / sales.length) * 100) },
-    { label: "ملغي", value: `${cancelled}`, pct: Math.round((cancelled / sales.length) * 100) },
+    { label: tr("dash.kpi1"), value: `${totalRevenue.toLocaleString()}`, pct: 100 },
+    { label: tr("dash.kpi2"), value: `${completed}`, pct: Math.round((completed / sales.length) * 100) },
+    { label: tr("dash.kpi3"), value: `${pending}`, pct: Math.round((pending / sales.length) * 100) },
+    { label: tr("dash.kpi4"), value: `${cancelled}`, pct: Math.round((cancelled / sales.length) * 100) },
   ];
 
+  const cur = lang === "ar" ? "ر.س" : "SAR";
+
   return (
-    <ProjectShell
-      title="لوحة تحكم مبيعات ومهام"
-      subtitle="مؤشرات أداء، مخطط تقدم، وجدول بيانات قابل للبحث والتصفية"
-    >
+    <ProjectShell title={tr("dash.title")} subtitle={tr("dash.sub")}>
       <div className="container">
         <div className="dash-kpis">
           {kpis.map((k) => (
             <div className="dash-kpi" key={k.label}>
               <span className="dash-kpi-label">{k.label}</span>
-              <span className="dash-kpi-value">{k.value}</span>
+              <span className="dash-kpi-value">
+                {k.value} {k.label === tr("dash.kpi1") ? cur : ""}
+              </span>
               <div className="dash-kpi-bar">
                 <div className="dash-kpi-fill" style={{ width: `${k.pct}%` }} />
               </div>
@@ -72,7 +78,7 @@ export function DashboardProject() {
         </div>
 
         <div className="dash-chart">
-          <h3 className="dash-chart-title">المبيعات حسب الطلب</h3>
+          <h3 className="dash-chart-title">{tr("dash.chartTitle")}</h3>
           <div className="dash-chart-bars">
             {sales.map((s) => (
               <div className="dash-chart-item" key={s.id}>
@@ -89,9 +95,9 @@ export function DashboardProject() {
             ))}
           </div>
           <div className="dash-chart-legend">
-            <span><i className="legend-dot st-مكتمل" /> مكتمل</span>
-            <span><i className="legend-dot st-قيد التنفيذ" /> قيد التنفيذ</span>
-            <span><i className="legend-dot st-ملغي" /> ملغي</span>
+            <span><i className="legend-dot st-done" /> {tr("dash.stDone")}</span>
+            <span><i className="legend-dot st-progress" /> {tr("dash.stProgress")}</span>
+            <span><i className="legend-dot st-cancel" /> {tr("dash.stCancel")}</span>
           </div>
         </div>
 
@@ -99,18 +105,18 @@ export function DashboardProject() {
           <div className="dash-table-controls">
             <input
               className="pp-input"
-              placeholder="ابحث بالمنتج أو العميل..."
+              placeholder={tr("dash.search")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             <div className="pp-chips">
-              {statuses.map((st) => (
+              {statusFilters.map((st) => (
                 <button
                   key={st}
                   className={`pp-chip ${status === st ? "active" : ""}`}
                   onClick={() => setStatus(st)}
                 >
-                  {st}
+                  {st === "all" ? tr("dash.all") : statusLabel(st)}
                 </button>
               ))}
             </div>
@@ -118,30 +124,30 @@ export function DashboardProject() {
           <table className="dash-table">
             <thead>
               <tr>
-                <th>#</th>
-                <th>المنتج</th>
-                <th>العميل</th>
-                <th>المبلغ</th>
-                <th>الحالة</th>
-                <th>التاريخ</th>
+                <th>{tr("dash.colId")}</th>
+                <th>{tr("dash.colProduct")}</th>
+                <th>{tr("dash.colClient")}</th>
+                <th>{tr("dash.colAmount")}</th>
+                <th>{tr("dash.colStatus")}</th>
+                <th>{tr("dash.colDate")}</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((s) => (
                 <tr key={s.id}>
                   <td>{s.id}</td>
-                  <td>{s.product}</td>
+                  <td>{tr(s.productKey)}</td>
                   <td>{s.client}</td>
-                  <td>{s.amount.toLocaleString()} ر.س</td>
+                  <td dir="ltr">{s.amount.toLocaleString()} {cur}</td>
                   <td>
-                    <span className={`dash-status st-${s.status}`}>{s.status}</span>
+                    <span className={`dash-status st-${s.status}`}>{statusLabel(s.status)}</span>
                   </td>
-                  <td>{s.date}</td>
+                  <td dir="ltr">{s.date}</td>
                 </tr>
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="pp-empty">لا توجد نتائج.</td>
+                  <td colSpan={6} className="pp-empty">{tr("dash.noResults")}</td>
                 </tr>
               )}
             </tbody>

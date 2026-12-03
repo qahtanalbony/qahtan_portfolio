@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useI18n } from "../i18n";
 
 const Icon = {
   Back: () => (
@@ -17,13 +18,14 @@ export function ProjectShell({
   subtitle: string;
   children: ReactNode;
 }) {
+  const { tr } = useI18n();
   return (
     <div className="project-page">
       <div className="project-page-head">
         <div className="container">
           <a href="#projects" className="project-page-back">
             <Icon.Back />
-            <span>العودة لمعرض الأعمال</span>
+            <span>{tr("shell.back")}</span>
           </a>
           <h1 className="project-page-title">{title}</h1>
           <p className="project-page-sub">{subtitle}</p>
