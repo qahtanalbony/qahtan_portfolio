@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/lib/supabase.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/lib/supabase.ts","./src/projects/CalculatorProject.tsx","./src/projects/ClinicProject.tsx","./src/projects/DashboardProject.tsx","./src/projects/LandingProject.tsx","./src/projects/ProjectShell.tsx","./src/projects/StoreProject.tsx","./src/projects/TasksProject.tsx"],"version":"5.9.3"}
