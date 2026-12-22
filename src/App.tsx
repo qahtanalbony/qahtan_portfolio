@@ -25,6 +25,42 @@ const Icon = {
   ),
 };
 
+/* ---------------- Luffy Jolly Roger ---------------- */
+const LuffyFlag = () => (
+  <svg
+    width="88"
+    height="88"
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* crossbones */}
+    <g stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round">
+      <path d="M10 52 L54 12" />
+      <path d="M10 12 L54 52" />
+    </g>
+    <g fill="#ffffff">
+      <circle cx="10" cy="52" r="4" />
+      <circle cx="54" cy="12" r="4" />
+      <circle cx="10" cy="12" r="4" />
+      <circle cx="54" cy="52" r="4" />
+    </g>
+    {/* skull */}
+    <circle cx="32" cy="33" r="15" fill="#ffffff" />
+    <path d="M25 44 h14 v4 a3 3 0 0 1-3 3 h-8 a3 3 0 0 1-3-3 Z" fill="#ffffff" />
+    {/* eyes + nose */}
+    <circle cx="26.5" cy="32" r="3.2" fill="#000000" />
+    <circle cx="37.5" cy="32" r="3.2" fill="#000000" />
+    <path d="M32 36.5 l2 3.5 h-4 Z" fill="#000000" />
+    {/* teeth lines */}
+    <path d="M29 47 v4 M32 47 v4 M35 47 v4" stroke="#000000" strokeWidth="1" />
+    {/* straw hat */}
+    <ellipse cx="32" cy="22" rx="17" ry="4" fill="#e8c547" />
+    <path d="M22 21 a10 8 0 0 1 20 0 Z" fill="#f2d06b" />
+    <rect x="22" y="17.5" width="20" height="3.4" rx="1.6" fill="#c0392b" />
+  </svg>
+);
+
 /* ---------------- Contact methods ---------------- */
 const contactMethods = [
   {
@@ -75,7 +111,9 @@ export default function App() {
       <main className="contact-page">
         <div className="container">
           <section className={`welcome ${greeting ? "show" : ""}`}>
-            <span className="welcome-wave">👋</span>
+            <span className="welcome-wave">
+              <LuffyFlag />
+            </span>
             <h1 className="welcome-name">Qahtan Al-Bony</h1>
             <h2 className="welcome-title">
               أهلاً وسهلاً بكم في صفحتي الشخصية
