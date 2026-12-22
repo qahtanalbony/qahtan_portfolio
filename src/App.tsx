@@ -116,11 +116,6 @@ export default function App() {
             </span>
             <h1 className="welcome-name">Qahtan Al-Bony</h1>
             <h2 className="welcome-title">أرحب</h2>
-            <p className="welcome-msg">
-              يسعدني وجودكم هنا! هذه الصفحة هي جسر التواصل بيني وبينكم —
-              اختر طريقة التواصل الأنسب لك أدناه وسأرد عليك في أسرع وقت.
-              شكراً لزيارتكم.
-            </p>
           </section>
 
           <section className={`contact-methods ${greeting ? "show" : ""}`}>
