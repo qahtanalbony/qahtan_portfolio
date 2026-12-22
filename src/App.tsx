@@ -115,9 +115,7 @@ export default function App() {
               <LuffyFlag />
             </span>
             <h1 className="welcome-name">Qahtan Al-Bony</h1>
-            <h2 className="welcome-title">
-              أهلاً وسهلاً بكم في صفحتي الشخصية
-            </h2>
+            <h2 className="welcome-title">أرحب</h2>
             <p className="welcome-msg">
               يسعدني وجودكم هنا! هذه الصفحة هي جسر التواصل بيني وبينكم —
               اختر طريقة التواصل الأنسب لك أدناه وسأرد عليك في أسرع وقت.
