@@ -104,58 +104,75 @@ a {
   opacity: 1;
   transform: translateY(0);
 }
-.welcome-wave {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
-  animation: wave 2.4s ease-in-out infinite;
-  transform-origin: 50% 90%;
-}
-@keyframes wave {
-  0%, 60%, 100% { transform: rotate(0deg); }
-  10%, 30% { transform: rotate(16deg); }
-  20% { transform: rotate(-8deg); }
-  40% { transform: rotate(10deg); }
-  50% { transform: rotate(-4deg); }
+.welcome-monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-tajawal);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 22px;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 18px 50px -18px rgba(255, 255, 255, 0.25);
 }
 .welcome-name {
   font-size: clamp(2.6rem, 8vw, 4.4rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.12;
   color: var(--white);
-}
-.welcome-title {
-  margin-top: 14px;
-  font-size: clamp(1.3rem, 4vw, 2rem);
-  font-weight: 700;
-  color: var(--gray-100);
-}
-.welcome-msg {
-  margin: 22px auto 0;
-  max-width: 560px;
-  color: var(--gray-300);
   font-family: var(--font-tajawal);
-  font-size: 1.12rem;
-  line-height: 1.95;
+}
+.welcome-role {
+  margin-top: 10px;
+  font-family: var(--font-tajawal);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-200);
+}
+.welcome-divider {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+.welcome-divider span {
+  display: block;
+  width: 72px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--white), transparent);
 }
 
-/* ---------- Contact methods ---------- */
-.contact-methods {
-  margin-top: 56px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.contact-methods {
+/* ---------- Contact section ---------- */
+.contact-section {
+  margin-top: 44px;
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.9s ease 0.25s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
 }
-.contact-methods.show {
+.contact-section.show {
   opacity: 1;
   transform: translateY(0);
+}
+.contact-heading {
+  text-align: center;
+  font-family: var(--font-tajawal);
+  font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gray-100);
+  margin-bottom: 28px;
+}
+.contact-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 .contact-card {
   background: var(--card);
@@ -181,15 +198,17 @@ a {
   border-radius: 20px;
   display: grid;
   place-items: center;
-  background: var(--white);
-  color: var(--black);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
   margin-bottom: 12px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 .contact-card:hover .contact-card-icon {
-  transform: scale(1.08) rotate(-4deg);
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.1);
 }
 .contact-card-name {
+  font-family: var(--font-tajawal);
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--white);
@@ -226,6 +245,6 @@ a {
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .contact-methods { grid-template-columns: 1fr; }
-  .welcome-msg { font-size: 1.02rem; }
   .contact-page { padding: 40px 0; }
+  .welcome-divider { margin-top: 24px; }
 }
